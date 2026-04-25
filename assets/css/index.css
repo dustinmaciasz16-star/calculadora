@@ -1,80 +1,122 @@
+/* =========================
+   BASE
+========================= */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #0f172a;
-  color: white;
   font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+.container {
+  min-height: 100vh;
   display: flex;
   justify-content: center;
-  gap: 30px;
-  padding: 40px;
+  align-items: center;
 }
 
-/* CALCULADORA */
+/* =========================
+   CALCULADORA
+========================= */
 .calculator {
-  background: #1e293b;
+  width: 250%;
+  max-width: 420px;
   padding: 20px;
   border-radius: 20px;
-  width: 280px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+
+  backdrop-filter: blur(12px);
+  background: rgba(30, 41, 59, 0.85);
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
 }
 
-/* PANTALLA */
+/* =========================
+   PANTALLA
+========================= */
+.display {
+  margin-bottom: 15px;
+}
+
 .display input {
-  width: 93%;
-  height: 60px;
-  font-size: 24px;
+  width: 100%;
+  height: 70px;
+  font-size: 2rem;
   text-align: right;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px;
   background: #020617;
   color: #38bdf8;
+  outline: none;
 }
 
-/* EFECTO ENCENDIDO */
+/* ENCENDIDO */
 .on-screen {
   color: #22c55e !important;
   animation: blink 1s infinite;
 }
 
-/* Cursor parpadeando */
 @keyframes blink {
   50% { opacity: 0.5; }
 }
 
-/* BOTONES */
+/* =========================
+   BOTONES
+========================= */
 .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  margin-top: 15px;
 }
 
 button {
-  height: 50px;
+  aspect-ratio: 1 / 1;
   border: none;
-  border-radius: 10px;
-  font-size: 18px;
+  border-radius: 12px;
+  font-size: clamp(14px, 2.5vw, 18px);
   cursor: pointer;
   background: #334155;
   color: white;
-  transition: 0.2s;
+  transition: all 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.95);
 }
 
 button:hover {
   background: #475569;
 }
 
-/* ESPECIALES */
+/* =========================
+   COLORES
+========================= */
 .operator {
   background: #0ea5e9;
+}
+
+.operator:hover {
+  background: #0284c7;
 }
 
 .equal {
   background: #22c55e;
 }
 
+.equal:hover {
+  background: #16a34a;
+}
+
 .control {
   background: #ef4444;
+}
+
+.control:hover {
+  background: #dc2626;
 }
 
 .on {
@@ -86,21 +128,32 @@ button:hover {
 }
 
 .history-btn {
-  background: #f59e0b;
   grid-column: span 4;
+  aspect-ratio: auto;
+  height: 50px;
+  background: #f59e0b;
 }
 
-/* HISTORIAL */
+.history-btn:hover {
+  background: #d97706;
+}
+
+/* =========================
+   HISTORIAL
+========================= */
 .history {
-  width: 250px;
-  background: #1e293b;
+  width: 250%;
+  max-width: 300px;
   padding: 20px;
   border-radius: 20px;
+
+  backdrop-filter: blur(12px);
+  background: rgba(30, 41, 59, 0.85);
+
   max-height: 400px;
   overflow-y: auto;
 }
 
-/* OCULTO */
 .hidden {
   display: none;
 }
@@ -119,14 +172,20 @@ button:hover {
   margin: 5px 0;
   padding: 8px;
   border-radius: 8px;
+  font-size: 14px;
 }
 
-.calculator {
-  backdrop-filter: blur(10px);
-  background: rgba(30, 41, 59, 0.7);
-}
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 500px) {
+  .calculator {
+    max-width: 95%;
+    padding: 15px;
+  }
 
-.history {
-  backdrop-filter: blur(10px);
-  background: rgba(30, 41, 59, 0.7);
+  .display input {
+    height: 60px;
+    font-size: 1.6rem;
+  }
 }

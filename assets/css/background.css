@@ -1,13 +1,17 @@
+/* SOLO FONDO — NO TOCAR LAYOUT */
+
 body {
   margin: 0;
-  overflow: hidden;
   background: #020617;
 }
 
-/* Canvas ocupa toda la pantalla */
+/* Canvas fondo */
 canvas {
   position: fixed;
   top: 0;
   left: 0;
+  width: 100%;
+  height: 100%;
   z-index: -1;
+  pointer-events: none;
 }
